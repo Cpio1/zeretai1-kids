@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useI18n } from "@/i18n/LanguageProvider";
 import { GALLERY_PREVIEW_COUNT, galleryPhotos } from "@/config/gallery";
+import { withBasePath } from "@/config/site";
 import { SectionHeading } from "../ui/SectionHeading";
 import { Reveal, Stagger, StaggerItem } from "../ui/Reveal";
 import { Cloud, Deco, Planet, Rainbow, Rocket, Sparkle, Star, Wave } from "../decor/Decor";
@@ -91,7 +92,7 @@ export function Gallery() {
                       className="group relative block aspect-[4/3] w-full overflow-hidden rounded-[20px] bg-cloud shadow-card ring-4 ring-white transition-transform duration-300 ease-soft hover:-translate-y-1 active:scale-[0.98] sm:rounded-[24px]"
                     >
                       <Image
-                        src={p.src}
+                        src={withBasePath(p.src)}
                         alt={p.alt[lang]}
                         fill
                         loading="lazy"

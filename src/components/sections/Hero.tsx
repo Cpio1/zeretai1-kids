@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { m } from "framer-motion";
 import { useI18n } from "@/i18n/LanguageProvider";
-import { site } from "@/config/site";
+import { site, withBasePath } from "@/config/site";
 import { ButtonLink } from "../ui/Button";
 import { ChatIcon, UsersIcon } from "../ui/Icons";
 import { Cloud, Deco, Moon, Planet, Rainbow, Rocket, Saturn, Sparkle, Star, Wave } from "../decor/Decor";
@@ -145,7 +145,7 @@ export function Hero() {
             <div className="absolute inset-0 overflow-hidden rounded-[58%_42%_47%_53%/46%_55%_45%_54%] bg-cloud shadow-[0_30px_60px_-28px_rgb(41_59_96/0.55)] ring-[6px] ring-white">
               {site.heroPhoto ? (
                 <Image
-                  src={site.heroPhoto}
+                  src={withBasePath(site.heroPhoto)}
                   alt={t.hero.photoAlt}
                   fill
                   priority

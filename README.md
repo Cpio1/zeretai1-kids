@@ -11,7 +11,20 @@ npm run build    # сборка → папка out/ (готовый статич
 npm start        # локальный просмотр папки out/
 ```
 
-## Публикация
+## Публикация на GitHub Pages (автоматически)
+
+Workflow `.github/workflows/deploy.yml` собирает и публикует сайт при каждом push в `main`
+(или вручную: вкладка **Actions → Deploy to GitHub Pages → Run workflow**).
+
+Один раз в репозитории: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+
+Адрес: https://cpio1.github.io/zeretai1-kids/ — подпапка `/zeretai1-kids` подставляется
+автоматически (`NEXT_PUBLIC_BASE_PATH`). После подключения собственного домена
+(Settings → Pages → Custom domain) подпапка автоматически станет пустой — ничего менять не нужно.
+
+Пути к файлам из `public/` в коде оборачивайте в `withBasePath()` из `src/config/site.ts`.
+
+## Публикация на другом хостинге
 
 Загрузите **содержимое папки `out/`** в корень сайта на любом статическом хостинге
 (ps.kz, hoster.kz, Cloudflare Pages, Netlify и т. п.). Сервер Node.js не нужен.

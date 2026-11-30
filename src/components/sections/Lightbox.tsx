@@ -4,6 +4,7 @@ import Image from "next/image";
 import { AnimatePresence, m } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { GalleryPhoto } from "@/config/gallery";
+import { withBasePath } from "@/config/site";
 import { useI18n } from "@/i18n/LanguageProvider";
 import { ChevronIcon, CloseIcon } from "../ui/Icons";
 
@@ -132,7 +133,7 @@ export function Lightbox({
             exit={{ opacity: 0, x: dir * -60, scale: 0.98 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
           >
-            <Image src={photo.src} alt={photo.alt[lang]} fill sizes="100vw" className="object-contain" />
+            <Image src={withBasePath(photo.src)} alt={photo.alt[lang]} fill sizes="100vw" className="object-contain" />
           </m.div>
         </AnimatePresence>
 
@@ -177,7 +178,7 @@ export function Lightbox({
                 i === index ? "opacity-100 ring-[3px] ring-sun" : "opacity-55 hover:opacity-90"
               }`}
             >
-              <Image src={p.src} alt="" fill sizes="80px" loading="lazy" className="object-cover" />
+              <Image src={withBasePath(p.src)} alt="" fill sizes="80px" loading="lazy" className="object-cover" />
             </button>
           ))}
         </div>

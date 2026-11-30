@@ -22,23 +22,24 @@ const golos = Golos_Text({
 const kz = dictionaries.kz;
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
+  // Абсолютные адреса строятся от site.url — так подпапка (basePath) не теряется
+  metadataBase: new URL(`${site.url}/`),
   title: kz.meta.title,
   description: kz.meta.description,
   applicationName: site.shortName,
   keywords: ["Зеретай-1", "балабақша", "бөбекжай", "детский сад", "ясли-сад", "Саймасай", "Енбекшиказахский район"],
-  alternates: { canonical: "/" },
+  alternates: { canonical: `${site.url}/` },
   openGraph: {
     type: "website",
-    url: "/",
+    url: `${site.url}/`,
     siteName: site.shortName,
     title: kz.meta.title,
     description: kz.meta.description,
     locale: "kk_KZ",
     alternateLocale: ["ru_KZ"],
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Зеретай-1" }],
+    images: [{ url: `${site.url}/og.png`, width: 1200, height: 630, alt: "Зеретай-1" }],
   },
-  twitter: { card: "summary_large_image", title: kz.meta.title, description: kz.meta.description, images: ["/og.png"] },
+  twitter: { card: "summary_large_image", title: kz.meta.title, description: kz.meta.description, images: [`${site.url}/og.png`] },
   formatDetection: { telephone: false, address: false, email: false },
   robots: { index: true, follow: true },
 };
