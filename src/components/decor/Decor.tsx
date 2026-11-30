@@ -164,13 +164,218 @@ export function Deco({
 }: {
   className: string;
   children: React.ReactNode;
-  anim?: "drift" | "twinkle" | "sway" | "float";
+  anim?: "drift" | "twinkle" | "sway" | "float" | "bob" | "glow";
   delay?: number;
 }) {
-  const a = anim ? { drift: "animate-drift", twinkle: "animate-twinkle", sway: "animate-sway", float: "animate-float" }[anim] : "";
+  const a = anim ? { drift: "animate-drift", twinkle: "animate-twinkle", sway: "animate-sway", float: "animate-float", bob: "animate-bob", glow: "animate-glow" }[anim] : "";
   return (
     <span aria-hidden className={`absolute block ${a} ${className}`} style={delay ? { animationDelay: `${delay}s` } : undefined}>
       {children}
     </span>
+  );
+}
+
+/* ————————————————————————————————————————————————————————————————
+ * «Звёздная страна»: звёздное небо, кометы, орбиты, облачные гряды, сияние.
+ * Всё — лёгкие SVG/CSS, анимируются только opacity/transform (без layout shift).
+ * ———————————————————————————————————————————————————————————————— */
+
+/** Детерминированный генератор — одинаковая картинка на сервере и в браузере. */
+function seeded(seed: number) {
+  let s = seed % 2147483647;
+  if (s <= 0) s += 2147483646;
+  return () => (s = (s * 16807) % 2147483647) / 2147483647;
+}
+
+/**
+ * Звёздное небо: точки разного размера в трёх слоях с разной фазой мерцания.
+ * Позиции в %, радиус в px — звёзды не растягиваются на любой ширине.
+ */
+export function StarField({
+  count = 70,
+  seed = 7,
+  color = "#fff",
+  accent = "#FFE9A0",
+  className = "",
+}: {
+  count?: number;
+  seed?: number;
+  color?: string;
+  accent?: string;
+  className?: string;
+}) {
+  const r = seeded(seed);
+  const layers: { x: number; y: number; s: number; c: string }[][] = [[], [], []];
+  for (let i = 0; i < count; i++) {
+    const roll = r();
+    layers[i % 3].push({
+      x: +(r() * 100).toFixed(2),
+      y: +(r() * 100).toFixed(2),
+      s: roll > 0.92 ? 2 : roll > 0.65 ? 1.4 : 0.9,
+      c: r() > 0.8 ? accent : color,
+    });
+  }
+  return (
+    <svg aria-hidden focusable="false" className={`absolute inset-0 h-full w-full ${className}`}>
+      {layers.map((layer, li) => (
+        <g key={li} className="animate-glimmer" style={{ animationDelay: `${-li * 1.35}s`, animationDuration: `${3.6 + li * 0.9}s` }}>
+          {layer.map((p, i) => (
+            <circle key={i} cx={`${p.x}%`} cy={`${p.y}%`} r={p.s} fill={p.c} />
+          ))}
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+/** Комета с мягким хвостом. Пролетает раз в ~11 секунд. */
+export function Comet({ className = "", delay = 0, color = "#FFF6C8" }: { className?: string; delay?: number; color?: string }) {
+  return (
+    <span aria-hidden className={`absolute block w-[clamp(70px,9vw,120px)] animate-comet opacity-0 ${className}`} style={{ animationDelay: `${delay}s` }}>
+      <svg viewBox="0 0 120 24" className="w-full overflow-visible">
+        <defs>
+          <linearGradient id="cometTail" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stopColor="#fff" stopOpacity="0" />
+            <stop offset=".7" stopColor="#E8E2FF" stopOpacity=".55" />
+            <stop offset="1" stopColor="#fff" stopOpacity=".95" />
+          </linearGradient>
+        </defs>
+        <path d="M0 12 L106 8 Q112 12 106 16 Z" fill="url(#cometTail)" />
+        <circle cx="108" cy="12" r="5" fill={color} />
+        <circle cx="108" cy="12" r="10" fill={color} opacity=".25" />
+      </svg>
+    </span>
+  );
+}
+
+/** Мягкое цветное сияние (размытое пятно). */
+export function Glow({ className = "", color = "rgb(255 215 106 / 0.45)", pulse = false }: { className?: string; color?: string; pulse?: boolean }) {
+  return (
+    <span
+      aria-hidden
+      className={`absolute block rounded-full blur-3xl ${pulse ? "animate-glow" : ""} ${className}`}
+      style={{ background: `radial-gradient(circle, ${color} 0%, transparent 70%)` }}
+    />
+  );
+}
+
+/** Луна с ореолом. */
+export function GlowMoon({ className = "" }: { className?: string }) {
+  return (
+    <span aria-hidden className={`absolute block ${className}`}>
+      <span className="absolute -inset-[60%] animate-glow rounded-full bg-[radial-gradient(circle,rgb(255_236_160/0.55)_0%,transparent_65%)]" />
+      <svg viewBox="0 0 60 60" className="relative w-full">
+        <defs>
+          <radialGradient id="moonFace" cx=".35" cy=".35" r=".8">
+            <stop offset="0" stopColor="#FFF8D8" />
+            <stop offset="1" stopColor="#FFD86B" />
+          </radialGradient>
+        </defs>
+        <circle cx="30" cy="30" r="26" fill="url(#moonFace)" />
+        <circle cx="21" cy="22" r="4.5" fill="#F4C65A" opacity=".45" />
+        <circle cx="38" cy="36" r="6" fill="#F4C65A" opacity=".35" />
+        <circle cx="26" cy="42" r="2.6" fill="#F4C65A" opacity=".45" />
+        <path d="M19 31c2.2 2 5 2 7 0M34 25c1.6 1.4 3.6 1.4 5 0" stroke="#B98A2E" strokeWidth="1.8" fill="none" strokeLinecap="round" opacity=".7" />
+      </svg>
+    </span>
+  );
+}
+
+/** Пунктирная орбита с маленькой планетой, медленно вращается. */
+export function Orbit({
+  className = "",
+  ring = "rgb(255 255 255 / 0.55)",
+  planet = "#FFD76A",
+  reverse = false,
+  tilt = -18,
+}: {
+  className?: string;
+  ring?: string;
+  planet?: string;
+  reverse?: boolean;
+  tilt?: number;
+}) {
+  return (
+    <span aria-hidden className={`pointer-events-none absolute block ${className}`} style={{ transform: `rotate(${tilt}deg)` }}>
+      <span className="absolute inset-0 rounded-full border-2 border-dashed" style={{ borderColor: ring }} />
+      <span className={`absolute inset-0 ${reverse ? "animate-orbit-rev" : "animate-orbit"}`}>
+        <span
+          className="absolute left-1/2 top-0 block size-[clamp(10px,1.4vw,16px)] -translate-x-1/2 -translate-y-1/2 rounded-full"
+          style={{ background: `radial-gradient(circle at 35% 35%, #fff, ${planet} 60%)`, boxShadow: `0 0 12px ${planet}` }}
+        />
+      </span>
+    </span>
+  );
+}
+
+/**
+ * Облачная гряда — «воздушная волна» на стыке секций.
+ * front — цвет следующей секции, back — полупрозрачный задний слой.
+ */
+export function CloudBank({
+  front,
+  back = "rgb(255 255 255 / 0.45)",
+  flip = false,
+  seed = 3,
+  className = "",
+}: {
+  front: string;
+  back?: string;
+  flip?: boolean;
+  seed?: number;
+  className?: string;
+}) {
+  const make = (s: number, base: number, step: number) => {
+    const r = seeded(s);
+    let d = `M0 120 L0 ${base}`;
+    let x = 0;
+    while (x < 1440) {
+      const w = step * (0.7 + r() * 0.7);
+      const nx = Math.min(1440, x + w);
+      const y = base + (r() - 0.5) * 14;
+      const rad = (nx - x) * (0.52 + r() * 0.18);
+      d += ` A${rad.toFixed(1)} ${rad.toFixed(1)} 0 0 1 ${nx.toFixed(1)} ${y.toFixed(1)}`;
+      x = nx;
+    }
+    return d + " L1440 120 Z";
+  };
+  return (
+    <svg
+      aria-hidden
+      focusable="false"
+      viewBox="0 0 1440 120"
+      preserveAspectRatio="none"
+      className={`pointer-events-none absolute left-0 z-[1] h-[clamp(34px,6vw,84px)] w-full ${flip ? "top-0 rotate-180" : "bottom-0"} ${className}`}
+    >
+      <path d={make(seed + 11, 70, 150)} fill={back} />
+      <path d={make(seed, 92, 130)} fill={front} />
+    </svg>
+  );
+}
+
+/** Мягкая «туманность» из нескольких цветных пятен. */
+export function Nebula({ className = "" }: { className?: string }) {
+  return (
+    <span
+      aria-hidden
+      className={`absolute block rounded-[50%] opacity-70 blur-2xl ${className}`}
+      style={{
+        background:
+          "radial-gradient(40% 50% at 30% 50%, rgb(255 168 214 / 0.55), transparent 70%), radial-gradient(45% 55% at 65% 45%, rgb(182 166 246 / 0.6), transparent 70%), radial-gradient(30% 40% at 55% 70%, rgb(140 200 245 / 0.5), transparent 70%)",
+      }}
+    />
+  );
+}
+
+/** Радужное облачко. */
+export function RainbowCloud({ className = "" }: { className?: string }) {
+  return (
+    <svg aria-hidden focusable="false" viewBox="0 0 90 56" className={className}>
+      {["#FFB4A2", "#FFD76A", "#BFEAD8", "#8CC8F5", "#C9BAF4"].map((c, i) => (
+        <path key={c} d={`M${14 + i * 5} 44a${31 - i * 5} ${31 - i * 5} 0 0 1 ${62 - i * 10} 0`} stroke={c} strokeWidth="5" fill="none" strokeLinecap="round" />
+      ))}
+      <path d="M4 50c-3 0-4-6 1-8 0-6 7-9 11-5 3-5 11-4 12 2 5 0 7 6 3 11z" fill="#fff" />
+      <path d="M62 50c-3 0-4-6 1-8 0-6 7-9 11-5 3-5 11-4 12 2 5 0 7 6 3 11z" fill="#fff" />
+    </svg>
   );
 }

@@ -5,7 +5,7 @@ import { useI18n } from "@/i18n/LanguageProvider";
 import { site } from "@/config/site";
 import { LogoMark } from "./ui/Logo";
 import { InstagramIcon, PhoneIcon, WhatsAppIcon } from "./ui/Icons";
-import { Cloud, Constellation, Deco, Moon, Sparkle, Star } from "./decor/Decor";
+import { Cloud, CloudBank, Comet, Constellation, Deco, Glow, GlowMoon, Nebula, Sparkle, Star, StarField } from "./decor/Decor";
 
 export function Footer() {
   const { t, lang } = useI18n();
@@ -14,21 +14,22 @@ export function Footer() {
   useEffect(() => setYear(new Date().getFullYear()), []);
 
   const link =
-    "inline-flex min-h-11 items-center gap-2 rounded-full bg-white/10 px-4 font-display font-bold text-white ring-1 ring-white/20 transition hover:bg-white/20 active:scale-95";
+    "inline-flex min-h-11 items-center gap-2 rounded-full bg-white/12 px-4 font-display font-bold text-white ring-1 ring-white/25 backdrop-blur-sm shadow-[inset_0_1px_0_rgb(255_255_255/0.25)] transition hover:-translate-y-0.5 hover:bg-white/20 hover:shadow-[0_0_20px_-4px_rgb(255_215_106/0.6)] active:scale-95";
 
   return (
-    <footer className="relative isolate overflow-x-clip bg-gradient-to-b from-[#3a4f86] to-night pb-[max(1.25rem,var(--safe-bottom))] pt-[clamp(3rem,6vw,4.5rem)] text-white">
+    <footer className="relative isolate overflow-x-clip bg-[linear-gradient(180deg,#5A5FC8_0%,#363B9C_35%,#262A72_100%)] pb-[max(1.25rem,var(--safe-bottom))] pt-[clamp(3.75rem,8vw,6rem)] text-white">
       {/* Мягкая волна-переход из светлой секции */}
-      <svg aria-hidden viewBox="0 0 1440 40" preserveAspectRatio="none" className="absolute left-0 top-0 h-[clamp(18px,3vw,40px)] w-full">
-        <path d="M0 0h1440v14c-120 14-240 22-380 16S800 6 660 10 380 34 220 32 60 18 0 12z" fill="#FFFDF7" />
-      </svg>
+      {/* Облака «свисают» из секции контактов */}
+      <CloudBank front="#CDD3FA" back="rgb(205 211 250 / 0.45)" flip seed={14} />
       <div className="decor-layer">
+        <StarField count={70} seed={99} />
+        <Nebula className="-right-[10%] top-[20%] h-[80%] w-[40%] opacity-40" />
+        <Glow className="left-[10%] bottom-0 size-72" color="rgb(182 166 246 / 0.3)" />
+        <Comet className="left-[20%] top-[30%]" delay={-4} />
         <Deco className="left-[6%] top-14 w-20 opacity-80">
           <Constellation />
         </Deco>
-        <Deco className="right-4 top-12 w-8 sm:right-[8%]" anim="sway">
-          <Moon />
-        </Deco>
+        <GlowMoon className="right-5 top-[clamp(3.5rem,7vw,5rem)] w-9 sm:right-[8%] sm:w-11" />
         <Deco className="bottom-6 right-[-12px] w-24 opacity-20" anim="drift">
           <Cloud />
         </Deco>
@@ -52,7 +53,7 @@ export function Footer() {
         <div>
           <a href="#top" className="inline-flex min-h-11 items-center gap-2.5 rounded-2xl" aria-label={t.a11y.home}>
             <LogoMark className="size-11" />
-            <span className="font-display text-2xl font-black">Зеретай-1</span>
+            <span className="font-display text-2xl font-black text-glow">Зеретай-1</span>
           </a>
           <p className="mt-1 font-display text-[1.02rem] font-bold text-sun">{t.footer.slogan}</p>
           <p className="mt-3 text-[0.92rem] text-white/80">{site.legalName}</p>

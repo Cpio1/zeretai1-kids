@@ -66,14 +66,16 @@ export function StaggerItem({
   children,
   className,
   as = "div",
+  style,
 }: {
   children: ReactNode;
   className?: string;
   as?: "div" | "li";
+  style?: React.CSSProperties;
 }) {
   const Comp = m[as];
   return (
-    <Comp className={className} variants={revealItem}>
+    <Comp className={className} style={style} variants={revealItem}>
       {children}
     </Comp>
   );
