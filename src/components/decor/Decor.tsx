@@ -1,0 +1,176 @@
+/**
+ * Декоративные SVG «Звёздной страны». Все элементы aria-hidden,
+ * размер задаётся через className (width), высота — по viewBox.
+ */
+
+type P = { className?: string; color?: string; style?: React.CSSProperties };
+
+const svgBase = { "aria-hidden": true, focusable: false } as const;
+
+export function Cloud({ className, color = "#fff", variant = 1, style }: P & { variant?: 1 | 2 | 3 }) {
+  const paths: Record<number, string> = {
+    1: "M22 52c-9 0-16-6.5-16-14.5S13 23 22 23c1.6-10 10.5-17 21-17 9.6 0 17.7 6 20.3 14.3C65 20 67 19.6 69 19.6c10 0 18 7.6 18 17S79 52 69 52H22z",
+    2: "M16 46C8 46 2 40.5 2 34s6-12 14-12c.8 0 1.6 0 2.4.2C21 13 29.5 6 40 6c8.6 0 16 4.8 19.6 11.8 1.8-.5 3.6-.8 5.4-.8 9.4 0 17 7 17 15.4 0 .9-.1 1.8-.3 2.6C87.4 36.6 91 40 91 44c0 1-.2 2-.6 2H16z",
+    3: "M12 40C6 40 1 35.5 1 30s5-10 11-10c1 0 2 .1 3 .4C17.4 12 25 6 34 6c7 0 13 3.6 16.4 9 2.2-1.3 4.8-2 7.6-2 8.3 0 15 6.3 15 14 0 .5 0 1-.1 1.5 4.6 1 8.1 4.8 8.1 9.5H12z",
+  };
+  return (
+    <svg {...svgBase} viewBox="0 0 92 56" className={className} style={style}>
+      <path d={paths[variant]} fill={color} />
+      <path d={paths[variant]} fill="url(#cloudShade)" opacity=".5" />
+      <defs>
+        <linearGradient id="cloudShade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset=".55" stopColor="#fff" stopOpacity="0" />
+          <stop offset="1" stopColor="#b9dcf7" stopOpacity=".8" />
+        </linearGradient>
+      </defs>
+    </svg>
+  );
+}
+
+export function Star({ className, color = "#FFD76A", style }: P) {
+  return (
+    <svg {...svgBase} viewBox="0 0 24 24" className={className} style={style}>
+      <path
+        d="M12 2.6c.5 0 .9.3 1.1.7l2.2 4.6 5 .7c1 .1 1.4 1.3.7 2l-3.7 3.5.9 5c.2 1-.9 1.7-1.8 1.3L12 18l-4.5 2.4c-.9.5-2-.3-1.8-1.3l.9-5-3.7-3.5c-.7-.7-.3-1.9.7-2l5-.7 2.2-4.6c.2-.4.6-.7 1.2-.7z"
+        fill={color}
+        stroke="#f2b93b"
+        strokeWidth=".8"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export function Sparkle({ className, color = "#fff", style }: P) {
+  return (
+    <svg {...svgBase} viewBox="0 0 24 24" className={className} style={style}>
+      <path d="M12 1c.6 5.4 3.1 9.4 11 11-7.9 1.6-10.4 5.6-11 11-.6-5.4-3.1-9.4-11-11 7.9-1.6 10.4-5.6 11-11z" fill={color} />
+    </svg>
+  );
+}
+
+export function Moon({ className, color = "#FFE08F", style }: P) {
+  return (
+    <svg {...svgBase} viewBox="0 0 40 40" className={className} style={style}>
+      <path d="M26 4.5A16.5 16.5 0 1 0 35.5 30 13.5 13.5 0 0 1 26 4.5z" fill={color} />
+      <circle cx="15" cy="17" r="2.2" fill="#f3c65a" opacity=".55" />
+      <circle cx="19" cy="27" r="1.4" fill="#f3c65a" opacity=".55" />
+    </svg>
+  );
+}
+
+export function Planet({ className, color = "#C9BAF4", style }: P) {
+  return (
+    <svg {...svgBase} viewBox="0 0 40 40" className={className} style={style}>
+      <circle cx="20" cy="20" r="15" fill={color} />
+      <path d="M8 26c6 3 18 3 26-4" stroke="#fff" strokeOpacity=".45" strokeWidth="3" fill="none" strokeLinecap="round" />
+      <circle cx="14" cy="15" r="2.6" fill="#fff" opacity=".5" />
+      <circle cx="25" cy="12" r="1.5" fill="#fff" opacity=".45" />
+    </svg>
+  );
+}
+
+export function Saturn({ className, color = "#FFC08A", ring = "#8CC8F5", style }: P & { ring?: string }) {
+  return (
+    <svg {...svgBase} viewBox="0 0 60 40" className={className} style={style}>
+      <path d="M8 27c-4 3.5-4.6 6.3-1.6 7.3 5.6 1.8 22-4 34-11.6 9.6-6 15.4-12 13-14-1.4-1.2-5-.4-9.6 1.8" stroke={ring} strokeWidth="3.4" fill="none" strokeLinecap="round" />
+      <circle cx="30" cy="20" r="12" fill={color} />
+      <path d="M19 24c6 2 15 .5 22-4" stroke="#fff" strokeOpacity=".5" strokeWidth="2.4" fill="none" strokeLinecap="round" />
+      <path d="M41.6 17.2C49 12.8 53.4 8.8 53.4 8.8" stroke={ring} strokeWidth="3.4" fill="none" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function Rocket({ className, style }: P) {
+  return (
+    <svg {...svgBase} viewBox="0 0 40 48" className={className} style={style}>
+      <path d="M14 34l-6 6 1-9z M26 34l6 6-1-9z" fill="#F7A072" />
+      <path d="M20 3c7 5 10 13 9 24l-3 8H14l-3-8C10 16 13 8 20 3z" fill="#fff" stroke="#c8d8f0" strokeWidth="1" />
+      <path d="M20 3c3 2.2 5.4 5 7 8.4H13c1.6-3.4 4-6.2 7-8.4z" fill="#FF8FA3" />
+      <circle cx="20" cy="20" r="4.4" fill="#8CC8F5" stroke="#6aa8dc" strokeWidth="1.4" />
+      <path d="M16 36c1 4 2.4 6.6 4 9 1.6-2.4 3-5 4-9z" fill="#FFD76A" />
+    </svg>
+  );
+}
+
+export function Rainbow({ className, style }: P) {
+  const arcs = ["#FFB4A2", "#FFD76A", "#BFEAD8", "#8CC8F5", "#C9BAF4"];
+  return (
+    <svg {...svgBase} viewBox="0 0 80 44" className={className} style={style}>
+      {arcs.map((c, i) => {
+        const r = 34 - i * 5;
+        return <path key={c} d={`M${40 - r} 42a${r} ${r} 0 0 1 ${r * 2} 0`} stroke={c} strokeWidth="5" fill="none" strokeLinecap="round" />;
+      })}
+    </svg>
+  );
+}
+
+export function Constellation({ className, color = "#fff", style }: P) {
+  const pts: [number, number][] = [[6, 30], [22, 18], [38, 24], [52, 8], [66, 16], [74, 34]];
+  return (
+    <svg {...svgBase} viewBox="0 0 80 40" className={className} style={style}>
+      <polyline points={pts.map((p) => p.join(",")).join(" ")} fill="none" stroke={color} strokeOpacity=".7" strokeWidth="1" strokeDasharray="2 3" />
+      {pts.map(([x, y], i) => (
+        <circle key={i} cx={x} cy={y} r={i % 2 ? 2.2 : 1.6} fill={color} />
+      ))}
+    </svg>
+  );
+}
+
+export function Heart({ className, color = "#FF9BB3", style }: P) {
+  return (
+    <svg {...svgBase} viewBox="0 0 24 24" className={className} style={style}>
+      <path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill={color} />
+    </svg>
+  );
+}
+
+/** Плавная волнистая граница секции. Ставится внутрь секции абсолютно (top/bottom). */
+export function Wave({
+  className = "",
+  color,
+  variant = 1,
+  flip = false,
+}: {
+  className?: string;
+  color: string;
+  variant?: 1 | 2 | 3;
+  flip?: boolean;
+}) {
+  const d: Record<number, string> = {
+    1: "M0 40V22c120 18 240 22 360 10S600 0 720 4s240 30 360 30 240-16 360-22V40z",
+    2: "M0 40V16c90 14 200 22 320 14s230-26 380-24 250 30 400 28 210-14 340-20V40z",
+    3: "M0 40V26c160-8 260-22 420-20s250 24 400 22 240-20 360-22 180 8 260 14V40z",
+  };
+  return (
+    <svg
+      aria-hidden
+      focusable="false"
+      viewBox="0 0 1440 40"
+      preserveAspectRatio="none"
+      className={`pointer-events-none absolute left-0 h-[clamp(18px,3vw,40px)] w-full ${flip ? "top-0 rotate-180" : "bottom-0"} ${className}`}
+    >
+      <path d={d[variant]} fill={color} />
+    </svg>
+  );
+}
+
+/** Позиционированная обёртка для декора с необязательной анимацией. */
+export function Deco({
+  className,
+  children,
+  anim,
+  delay,
+}: {
+  className: string;
+  children: React.ReactNode;
+  anim?: "drift" | "twinkle" | "sway" | "float";
+  delay?: number;
+}) {
+  const a = anim ? { drift: "animate-drift", twinkle: "animate-twinkle", sway: "animate-sway", float: "animate-float" }[anim] : "";
+  return (
+    <span aria-hidden className={`absolute block ${a} ${className}`} style={delay ? { animationDelay: `${delay}s` } : undefined}>
+      {children}
+    </span>
+  );
+}
