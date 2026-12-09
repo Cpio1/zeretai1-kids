@@ -18,9 +18,10 @@ Workflow `.github/workflows/deploy.yml` собирает и публикует �
 
 Один раз в репозитории: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
-Адрес: https://cpio1.github.io/zeretai1-kids/ — подпапка `/zeretai1-kids` подставляется
-автоматически (`NEXT_PUBLIC_BASE_PATH`). После подключения собственного домена
-(Settings → Pages → Custom domain) подпапка автоматически станет пустой — ничего менять не нужно.
+Адрес: https://zeretai-1-balabaksha.edu.kz/ (собственный домен, файл `public/CNAME`).
+Сборка рассчитана на корень домена: в workflow `NEXT_PUBLIC_BASE_PATH` задан пустым,
+`NEXT_PUBLIC_SITE_URL=https://zeretai-1-balabaksha.edu.kz`, ресурсы грузятся из `/_next/static/`.
+После сборки workflow проверяет, что в `out/` нет префикса `/zeretai1-kids`.
 
 Пути к файлам из `public/` в коде оборачивайте в `withBasePath()` из `src/config/site.ts`.
 

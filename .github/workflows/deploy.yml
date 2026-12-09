@@ -29,21 +29,30 @@ jobs:
           node-version: 22
           cache: npm
 
-      # Определяет адрес сайта: для https://cpio1.github.io/zeretai1-kids/
-      # base_path = "/zeretai1-kids"; после подключения собственного домена — пусто.
       - name: Setup Pages
-        id: pages
         uses: actions/configure-pages@v5
 
       - name: Install dependencies
         run: npm ci
 
+      # Сайт работает в корне собственного домена https://zeretai-1-balabaksha.edu.kz/,
+      # поэтому подпапка (basePath) явно пустая: ресурсы грузятся из /_next/static/.
+      # Значения заданы явно, а не берутся из configure-pages, чтобы сборка
+      # не зависела от настроек Pages и никогда не получила префикс /zeretai1-kids.
       - name: Build
         run: npm run build
         env:
-          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
-          NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url }}
+          NEXT_PUBLIC_BASE_PATH: ""
+          NEXT_PUBLIC_SITE_URL: https://zeretai-1-balabaksha.edu.kz
           NEXT_TELEMETRY_DISABLED: 1
+
+      - name: Check asset paths
+        run: |
+          if grep -rl "/zeretai1-kids" out --include=*.html --include=*.css --include=*.js --include=*.txt --include=*.xml; then
+            echo "::error::В сборке найден префикс /zeretai1-kids"
+            exit 1
+          fi
+          grep -q 'href="/_next/static/' out/index.html
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
