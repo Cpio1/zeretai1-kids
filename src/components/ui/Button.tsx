@@ -1,6 +1,6 @@
 import type { AnchorHTMLAttributes, ReactNode } from "react";
 
-type Variant = "primary" | "secondary" | "whatsapp" | "ghost" | "lilac" | "glass";
+type Variant = "primary" | "secondary" | "whatsapp" | "ghost" | "lilac" | "glass" | "cosmic";
 
 /*
  * Объёмные «конфетные» кнопки: градиент, блик сверху (inset), нижняя «толщина»
@@ -15,6 +15,8 @@ const variants: Record<Variant, string> = {
     "bg-gradient-to-b from-[#1FA463] to-[#0F7A43] text-white shadow-[inset_0_2px_0_rgb(255_255_255/0.25),0_6px_0_-1px_#0A5A31,0_14px_24px_-12px_rgb(18_128_74/0.7)] hover:shadow-[inset_0_2px_0_rgb(255_255_255/0.25),0_8px_0_-1px_#0A5A31,0_0_0_5px_rgb(31_164_99/0.2),0_18px_30px_-12px_rgb(18_128_74/0.8)] active:shadow-[0_2px_0_-1px_#0A5A31]",
   lilac:
     "bg-gradient-to-b from-[#E4DBFF] to-[#C9B8F7] text-ink shadow-[inset_0_2px_0_rgb(255_255_255/0.7),0_6px_0_-1px_#A893EA,0_14px_24px_-12px_rgb(123_95_208/0.6)] active:shadow-[0_2px_0_-1px_#A893EA]",
+  cosmic:
+    "bg-[linear-gradient(135deg,#8E6BFF_0%,#5B4BD8_55%,#3F43A6_100%)] text-white ring-2 ring-[#FFD76A]/70 shadow-[inset_0_2px_0_rgb(255_255_255/0.35),0_6px_0_-1px_#2E2F86,0_0_26px_-4px_rgb(142_107_255/0.75),0_16px_28px_-12px_rgb(63_67_166/0.8)] hover:ring-[#FFD76A] hover:shadow-[inset_0_2px_0_rgb(255_255_255/0.35),0_8px_0_-1px_#2E2F86,0_0_0_5px_rgb(255_215_106/0.35),0_0_36px_-2px_rgb(142_107_255/0.9),0_20px_34px_-12px_rgb(63_67_166/0.85)] active:shadow-[inset_0_2px_0_rgb(255_255_255/0.3),0_2px_0_-1px_#2E2F86]",
   ghost: "bg-white/70 text-ink ring-1 ring-ink/10 hover:bg-white",
   glass:
     "bg-white/14 text-white ring-2 ring-white/45 backdrop-blur-md shadow-[inset_0_1px_0_rgb(255_255_255/0.35),0_12px_26px_-14px_rgb(10_12_60/0.6)] hover:bg-white/22 hover:ring-white/70",

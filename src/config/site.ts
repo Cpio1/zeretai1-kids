@@ -61,12 +61,8 @@ export const site = {
    */
   heroPhoto: "" as string,
 
-  /**
-   * Ссылка на папку с документами (Google Drive, Облако Mail.ru и т. п.).
-   * Пока пусто — в разделе «Документы» показывается сообщение
-   * о том, что документы будут добавлены позже.
-   */
-  documentsUrl: "" as string,
+  /** Официальная папка с документами детского сада (Облако Mail.ru). */
+  documentsUrl: "https://cloud.mail.ru/public/ybne/MNpD4L1Xs",
 } as const;
 
 export type Site = typeof site;
