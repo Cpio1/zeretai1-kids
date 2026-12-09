@@ -178,7 +178,7 @@ export function Lightbox({
                 i === index ? "opacity-100 ring-[3px] ring-sun" : "opacity-55 hover:opacity-90"
               }`}
             >
-              <Image src={withBasePath(p.src)} alt="" fill sizes="80px" loading="lazy" className="object-cover" />
+              <Image src={withBasePath(p.thumb)} alt="" fill sizes="80px" loading="lazy" className="object-cover" style={p.position ? { objectPosition: p.position } : undefined} />
             </button>
           ))}
         </div>

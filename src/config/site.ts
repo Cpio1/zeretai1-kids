@@ -54,12 +54,8 @@ export const site = {
   groupsCount: 4,
   ages: "2–5",
 
-  /**
-   * Фото для главного экрана. Положите файл в public/images/hero/
-   * и укажите путь, например "/images/hero/kindergarten.jpg".
-   * Пока пусто — показывается аккуратная иллюстрированная заглушка.
-   */
-  heroPhoto: "" as string,
+  /** Фото для главного экрана (в «волшебном портале»). */
+  heroPhoto: "/images/hero/main-page.webp" as string,
 
   /** Официальная папка с документами детского сада (Облако Mail.ru). */
   documentsUrl: "https://cloud.mail.ru/public/ybne/MNpD4L1Xs",
